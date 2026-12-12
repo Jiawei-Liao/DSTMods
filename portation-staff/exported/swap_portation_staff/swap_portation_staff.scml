@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<spriter_data scml_version="1.0" generator="Spriter" generator_version="r11">
+  <folder id="0" name="swap_portation_staff">
+    <file id="0" name="swap_portation_staff/swap_portation_staff.png" width="110" height="253" pivot_x="0.247456811" pivot_y="0.206105982" />
+  </folder>
+  <entity id="0" name="swap_portation_staff">
+    <animation id="0" name="BUILD" length="1000" looping="true">
+      <mainline>
+        <key id="0" time="0">
+          <object_ref id="0" timeline="0" key="0" z_index="0" />
+        </key>
+      </mainline>
+      <timeline id="0" name="swap_portation_staff">
+        <key id="0" time="0" spin="0">
+          <object folder="0" file="0" x="0.000000000" y="0.000000000" angle="0" scale_x="1.000000000" scale_y="1.000000000" />
+        </key>
+      </timeline>
+    </animation>
+  </entity>
+</spriter_data>

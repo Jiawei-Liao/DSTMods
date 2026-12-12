@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<spriter_data scml_version="1.0" generator="Spriter" generator_version="r11">
+  <folder id="0" name="portation_staff">
+    <file id="0" name="portation_staff/portation_staff.png" width="110" height="244" pivot_x="0.321240720" pivot_y="0.056005322" />
+  </folder>
+  <folder id="1" name="grass">
+    <file id="0" name="grass/grass.png" width="65" height="46" pivot_x="0.500000000" pivot_y="0.455978238" />
+  </folder>
+  <entity id="0" name="portation_staff">
+    <animation id="0" name="idle" length="67" looping="true">
+      <mainline>
+        <key id="0" time="0">
+          <object_ref id="0" timeline="0" key="0" z_index="0" />
+          <object_ref id="1" timeline="1" key="0" z_index="1" />
+        </key>
+        <key id="1" time="33">
+          <object_ref id="0" timeline="0" key="1" z_index="0" />
+          <object_ref id="1" timeline="1" key="1" z_index="1" />
+        </key>
+      </mainline>
+      <timeline id="0" name="grass">
+        <key id="0" time="0" spin="0">
+          <object folder="1" file="0" x="2.500000000" y="2.150000095" angle="0" scale_x="1.000000000" scale_y="1.000000000" />
+        </key>
+        <key id="1" time="33" spin="0">
+          <object folder="1" file="0" x="2.500000000" y="2.150000095" angle="0" scale_x="1.000000000" scale_y="1.000000000" />
+        </key>
+      </timeline>
+      <timeline id="1" name="portation_staff">
+        <key id="0" time="0" spin="0">
+          <object folder="0" file="0" x="0.000000000" y="-0.000000000" angle="0" scale_x="0.999496520" scale_y="1.000000000" />
+        </key>
+        <key id="1" time="33" spin="0">
+          <object folder="0" file="0" x="0.000000000" y="-0.000000000" angle="0" scale_x="0.999496520" scale_y="1.000000000" />
+        </key>
+      </timeline>
+    </animation>
+  </entity>
+</spriter_data>
