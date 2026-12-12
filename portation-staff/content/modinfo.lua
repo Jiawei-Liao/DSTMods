@@ -1,7 +1,11 @@
 name = "Portation Staff"
 description = "I have a portation orb, I have a telelocator staff. Uh! portation orb telelocator staff"
+author = "JeeweeKiwi"
 version = "1.0.0"
 api_version = 10
+
+icon_atlas = "images/modicon.xml"
+icon = "modicon.tex"
 
 dst_compatible = true
 all_clients_require_mod = true
