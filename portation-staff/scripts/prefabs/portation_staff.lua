@@ -16,6 +16,19 @@ local prefabs = {
     "vault_portal_fx",
 }
 
+local function OnFinished(inst)
+    inst.SoundEmitter:PlaySound("dontstarve/common/gem_shatter")
+    inst:Remove()
+end
+
+local function OnLoad(inst)
+    -- A saved charge count can be over the limit if the world setting was lowered.
+    local finiteuses = inst.components.finiteuses
+    if finiteuses:GetPercent() > 1 then
+        finiteuses:SetPercent(1)
+    end
+end
+
 local function OnEquip(inst, owner)
     owner.AnimState:OverrideSymbol("swap_object", SWAP_BUILD, SWAP_BUILD)
     owner.AnimState:Show("ARM_carry")
@@ -48,6 +61,9 @@ local function OnActivate(inst, doer, target)
     doer:PushEventImmediate("vault_teleport", {
         onplayerready = function()
             ArriveAtFocus(doer, target)
+            if inst:IsValid() and inst.components.finiteuses ~= nil then
+                inst.components.finiteuses:Use(1)
+            end
         end,
     })
     return true
@@ -108,6 +124,15 @@ local function fn()
     local equippable = inst:AddComponent("equippable")
     equippable:SetOnEquip(OnEquip)
     equippable:SetOnUnequip(OnUnequip)
+
+    local max_uses = TUNING.PORTATION_STAFF_USES
+    if type(max_uses) == "number" then
+        local finiteuses = inst:AddComponent("finiteuses")
+        finiteuses:SetMaxUses(max_uses)
+        finiteuses:SetUses(max_uses)
+        finiteuses:SetOnFinished(OnFinished)
+        inst.OnLoad = OnLoad
+    end
 
     inst:AddComponent("shadowlevel")
     inst.components.shadowlevel:SetDefaultLevel(TUNING.STAFF_SHADOW_LEVEL)

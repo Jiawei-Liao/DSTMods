@@ -1,5 +1,7 @@
 PrefabFiles = { "portation_staff" }
 
+GLOBAL.TUNING.PORTATION_STAFF_USES = GetModConfigData("staff_uses") or 5
+
 GLOBAL.STRINGS.NAMES.PORTATION_STAFF = "Portation Staff"
 GLOBAL.STRINGS.RECIPE_DESC.PORTATION_STAFF = "Roads? Where you're going, you don't need roads."
 
